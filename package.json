@@ -1,0 +1,9 @@
+{
+  "name": "equipo-ub",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node scripts/servidor.js",
+    "test": "node --test scripts/probar.js"
+  }
+}
