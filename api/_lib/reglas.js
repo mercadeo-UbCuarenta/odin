@@ -42,6 +42,8 @@ function minutosAtencion(desde, hasta, horario = HORARIO) {
 const TEMAS = ['Garantía', 'Cambio de talla', 'Cambio de referencia', 'Retracto', 'Estado de pedido', 'Facturación', 'Disponibilidad', 'Reseña', 'Otro'];
 const CANALES = ['Tienda física', 'Llamada', 'WhatsApp', 'Correo', 'Redes sociales', 'Google', 'Tienda en línea'];
 const ETAPAS = ['Sin tienda', 'Sin guía', 'Sin recoger', 'En ruta', 'Entregado'];
+// Un caso puede no ser de una tienda física. Los pedidos sí llevan siempre una tienda que despacha.
+const SIN_FISICA = ['Tienda en línea', 'No aplica'];
 // Límite legal: reclamos, 15 días hábiles (Ley 1480 de 2011); dinero de un retracto, 15 días calendario (Ley 2439 de 2024).
 function limiteLegal(tema, f) {
   if (tema === 'Retracto') return mover(f, 15);
@@ -63,7 +65,7 @@ function reporte(filas, desde, hasta, plazos = PLAZOS, h = hoy()) {
     resueltos: casos.filter((x) => x.estado === 'resuelto' && dentro(x.resuelto_en)).length,
     respuesta_min: mediana(min), con_respuesta: min.length, en_meta: min.filter((m) => m <= plazos.meta_minutos).length, meta: plazos.meta_minutos,
     estrellas: est.length ? +(est.reduce((s, x) => s + x.estrellas, 0) / est.length).toFixed(1) : null, resenas: est.length,
-    por_tema: contar(rec, 'tema'), por_canal: contar(rec, 'canal'), retrasados_por_tienda: contar(tardes.map((x) => ({ tienda: x.tienda || 'Sin tienda asignada' })), 'tienda'),
+    por_tema: contar(rec, 'tema'), por_canal: contar(rec, 'canal'), por_tienda: contar(rec.map((x) => ({ tienda: x.tienda || 'Por definir' })), 'tienda'), retrasados_por_tienda: contar(tardes.map((x) => ({ tienda: x.tienda || 'Sin tienda asignada' })), 'tienda'),
   };
 }
-module.exports = { hoy, fechaDe, mover, habil, esFestivo, sumarHabiles, minutosAtencion, limiteLegal, urgente, reporte, PLAZOS, TEMAS, CANALES, ETAPAS };
+module.exports = { hoy, fechaDe, mover, habil, esFestivo, sumarHabiles, minutosAtencion, limiteLegal, urgente, reporte, PLAZOS, TEMAS, CANALES, ETAPAS, SIN_FISICA };

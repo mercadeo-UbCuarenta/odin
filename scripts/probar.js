@@ -39,6 +39,13 @@ test('gestionar guarda historial y evita pisar cambios de otra persona', async (
   const h = (await pide(`historial&id=${x.id}`, a)).j.movimientos; ok.deepEqual(h.map((m) => [m.texto, m.quien]), [['Resuelto', 'Ericka'], ['Respondido al cliente', 'Ericka'], ['Nota: Hablé con la tienda', 'Ericka']]);
   ok.equal((await pide('gestionar', e, { id: x.id, version: 2, estado: 'pendiente' })).j.caso.resuelto_en, null); ok.equal((await pide('gestionar', e, { id: x.id, version: 3 })).s, 400);
 });
+test('cerrar un caso exige la tienda, y un pedido no', async () => {
+  const e = await entra('ericka'), x = (await pide('datos', e)).j.casos.find((y) => y.quien === 'Camilo Duarte'), b = { id: x.id, version: x.version, estado: 'resuelto' }; ok.equal(x.tienda, null);
+  const n = await pide('gestionar', e, b); ok.equal(n.s, 400); ok.match(n.j.error, /tienda/); ok.equal((await pide('gestionar', e, { ...b, tienda: 'Inventada' })).s, 400);
+  const g = await pide('gestionar', e, { ...b, estado: 'gestion' }); ok.equal(g.s, 200);
+  const r = await pide('gestionar', e, { ...b, version: 2, tienda: 'Tienda en línea' }); ok.equal(r.s, 200); ok.equal(r.j.caso.tienda, 'Tienda en línea'); ok.equal(r.j.caso.estado, 'resuelto');
+  const p = (await pide('datos', e)).j.casos.find((y) => y.etapa === 'Sin tienda'); ok.equal((await pide('gestionar', e, { id: p.id, version: p.version, tienda: 'Tienda Norte', nota: 'x' })).j.caso.tienda, null);
+});
 test('asignar pedidos', async () => {
   const e = await entra('ericka'), l = (await pide('datos', e)).j.casos.filter((x) => x.etapa === 'Sin tienda'); ok.equal(l.length, 3);
   ok.equal((await pide('asignar', e, { pedidos: [{ id: l[0].id, version: 1, tienda: 'Inventada' }] })).s, 409);

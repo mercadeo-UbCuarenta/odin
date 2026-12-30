@@ -18,6 +18,7 @@ Aplicación interna del área en UB Cuarenta. Etapa 1: pedidos, casos, reseñas 
 
 - La sesión dura 12 horas. Cambiar la contraseña o el acceso cierra las sesiones abiertas de esa persona.
 - Cinco intentos de ingreso en 15 minutos bloquean el correo hasta que pase ese tiempo.
+- Un caso, chat o reseña no se puede cerrar sin tienda. Sirven también "Tienda en línea" y "No aplica".
 - Si dos personas cambian el mismo caso, la segunda recibe un aviso y no pisa el cambio.
 
 ## Reportes

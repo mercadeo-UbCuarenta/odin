@@ -33,7 +33,7 @@ const uno = async (id) => { const [x] = await db.leer('casos', { id: `eq.${enter
 
 const GET = {
   async datos(u) {
-    const base = { yo: publico(u), hoy: R.hoy(), ...(await ajustes()), temas: R.TEMAS, canales: R.CANALES, etapas: R.ETAPAS, casos: [] };
+    const base = { yo: publico(u), hoy: R.hoy(), ...(await ajustes()), temas: R.TEMAS, canales: R.CANALES, etapas: R.ETAPAS, sin_fisica: R.SIN_FISICA, casos: [] };
     if (u.debe_cambiar) return { yo: base.yo };
     if (u.rol !== 'consulta') {
       const [a, r] = await Promise.all([db.leer('casos', { estado: 'neq.resuelto' }), db.leer('casos', { estado: 'eq.resuelto', resuelto_en: `gte.${new Date(Date.now() - 14 * 864e5).toISOString()}` })]);
@@ -72,7 +72,9 @@ const POST = {
     const nota = texto(b.nota, 1000); if (nota) m.push(`Nota: ${nota}`);
     if (b.respuesta !== undefined) { const r = texto(b.respuesta, 4000); if (r !== (x.respuesta || '')) { c.respuesta = r; m.push('Respuesta editada'); } }
     if (b.respondido && !x.primera_respuesta_en) { c.primera_respuesta_en = ahora; m.push('Respondido al cliente'); }
+    if (x.tipo !== 'pedido' && b.tienda && b.tienda !== x.tienda) { c.tienda = de(b.tienda, [...(await ajustes()).tiendas, ...R.SIN_FISICA], 'La tienda'); m.push(`Tienda: ${c.tienda}`); }
     if (b.estado && b.estado !== x.estado) {
+      exigir(b.estado !== 'resuelto' || x.tipo === 'pedido' || c.tienda || x.tienda, 400, 'Elige la tienda del caso antes de cerrarlo');
       c.estado = de(b.estado, ['pendiente', 'gestion', 'resuelto'], 'El estado');
       const r = b.estado === 'resuelto'; c.resuelto_en = r ? ahora : null; c.resuelto_por = r ? u.user_id : null;
       m.push(r ? 'Resuelto' : b.estado === 'gestion' ? 'En gestión' : x.estado === 'resuelto' ? 'Reabierto' : 'Pendiente');
@@ -89,7 +91,7 @@ const POST = {
   },
   async caso(u, b) {
     servicio(u); const { plazos, tiendas } = await ajustes(), h = R.hoy(), tema = de(b.tema, R.TEMAS, 'El tema'), detalle = texto(b.detalle, 1000, 'contar qué pasa');
-    const fila = { tipo: 'caso', quien: texto(b.quien, 80, 'el cliente'), canal: de(b.canal, R.CANALES, 'El canal'), tienda: b.tienda ? de(b.tienda, tiendas, 'La tienda') : null, tema, detalle, accion: 'Revisar el caso y responder.', prioridad: b.urgente ? 1 : 2, vence: R.sumarHabiles(h, plazos.cliente), legal: R.limiteLegal(tema, h) };
+    const fila = { tipo: 'caso', quien: texto(b.quien, 80, 'el cliente'), canal: de(b.canal, R.CANALES, 'El canal'), tienda: b.tienda ? de(b.tienda, [...tiendas, ...R.SIN_FISICA], 'La tienda') : null, tema, detalle, accion: 'Revisar el caso y responder.', prioridad: b.urgente ? 1 : 2, vence: R.sumarHabiles(h, plazos.cliente), legal: R.limiteLegal(tema, h) };
     return { caso: await db.crearCaso(fila, 'Caso registrado', u.user_id) };
   },
   async plazos(u, b) {
