@@ -1,7 +1,7 @@
 // Sesión sin estado en una cookie HttpOnly firmada. Incluye la versión de sesión del perfil:
 // al cambiar la contraseña o desactivar a alguien, la versión sube y sus sesiones abiertas dejan de servir.
 const crypto = require('crypto');
-const COOKIE = 'equipo_s', DURA = 12 * 3600;
+const COOKIE = 'odin_s', DURA = 12 * 3600;
 function secreto() {
   const s = process.env.SESSION_SECRET;
   if (!s || s.length < 32) throw new Error('SESSION_SECRET ausente o corto (mínimo 32 caracteres)');

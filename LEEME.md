@@ -1,6 +1,6 @@
-# Equipo UB Cuarenta
+# Odín
 
-Aplicación interna del área. Etapa 1: pedidos, casos, reseñas y reportes para Servicio al Cliente.
+Aplicación interna del área en UB Cuarenta. Etapa 1: pedidos, casos, reseñas y reportes para Servicio al Cliente.
 **Hoy trabaja con datos ficticios.** Aún no está conectada a Shopify, envia.com, NotChatbot ni al correo.
 
 ## Cómo funciona

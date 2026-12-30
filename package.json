@@ -1,5 +1,5 @@
 {
-  "name": "equipo-ub",
+  "name": "odin",
   "private": true,
   "engines": { "node": ">=20" },
   "scripts": {

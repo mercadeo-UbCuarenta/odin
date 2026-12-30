@@ -59,7 +59,7 @@ ${etapa === 'Sin tienda' && s.length ? `<div class="pn"><table class="stack"><th
 <form class="pn" id="pl"><h2>Plazos en días hábiles</h2><div class="g2">${L.map(([k, t]) => `<label for="pl-${k}">${t}<input class="in" type="number" id="pl-${k}" name="${k}" min="1" max="${k === 'meta_minutos' ? 480 : 60}" required value="${D.plazos[k]}"></label>`).join('')}</div><button class="b on izq">Guardar plazos</button></form>`;
   },
 };
-const acceso = (t, p, form) => `<div class="l"><h1>Equipo UB Cuarenta</h1><p>Pedidos, casos y reseñas en un solo lugar.</p></div><div><form class="acc" id="${form}"><h2>${t}</h2>${p}<p class="err" id="er" role="alert" hidden></p></form></div>`;
+const acceso = (t, p, form) => `<div class="l"><h1>Odín</h1><p>La aplicación del equipo de UB Cuarenta.</p></div><div><form class="acc" id="${form}"><h2>${t}</h2>${p}<p class="err" id="er" role="alert" hidden></p></form></div>`;
 function pinta() {
   const dentro = D && !D.yo.debe_cambiar; $('#ing').hidden = dentro; $('#app').hidden = !dentro;
   if (!dentro) {
@@ -68,7 +68,7 @@ function pinta() {
     return;
   }
   const ve = NAV.filter(([k]) => (D.yo.rol === 'consulta' ? k === 'rep' : k !== 'adm' || D.yo.rol === 'admin'));
-  $('#nav').innerHTML = '<b>Equipo</b>' + ve.map(([k, t]) => `<button type="button" data-ir="${k}"${k === vista ? ' aria-current="page"' : ''}><span>${t}</span>${k === 'dia' ? `<span>${hoy().length}</span>` : ''}</button>`).join('') + '<button class="fin" type="button" data-a="salir">Salir</button>';
+  $('#nav').innerHTML = '<b>Odín</b>' + ve.map(([k, t]) => `<button type="button" data-ir="${k}"${k === vista ? ' aria-current="page"' : ''}><span>${t}</span>${k === 'dia' ? `<span>${hoy().length}</span>` : ''}</button>`).join('') + '<button class="fin" type="button" data-a="salir">Salir</button>';
   $('#m').innerHTML = V[vista](); document.querySelectorAll('[data-w]').forEach((e) => (e.style.width = e.dataset.w + '%'));
 }
 const muestra = (h) => { const d = $('#dg'); d.innerHTML = h; if (!d.open) d.showModal(); };

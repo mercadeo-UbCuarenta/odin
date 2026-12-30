@@ -1,4 +1,4 @@
--- Aplicación del equipo, etapa 1. Ejecutar completo en el SQL Editor de un proyecto NUEVO de Supabase.
+-- Odín, etapa 1. Ejecutar completo en el SQL Editor de un proyecto NUEVO de Supabase.
 -- El navegador nunca consulta la base: todo pasa por /api con la clave de servicio. RLS queda activo y sin políticas.
 begin;
 create table public.perfiles (
